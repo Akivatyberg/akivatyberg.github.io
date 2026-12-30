@@ -125,7 +125,7 @@ ol{text-align:start;background:#153a3b;border-radius:14px;padding:14px 16px 14px
 <p id="w" role="status">Loading</p><p id="e" role="alert"></p></main>
 <script>
 (() => {
-  const FILE = 'game-3f6fe0e9f5.bin', SALT = 'bcadc868694e867f9206c3f95f2fae91', $ = i => document.getElementById(i), un = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16)), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const FILE = 'game-3a45fa07af.bin', SALT = 'bcadc868694e867f9206c3f95f2fae91', $ = i => document.getElementById(i), un = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16)), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   const get = () => { try { return localStorage.getItem('ifs-key'); } catch (e) { return null; } }, show = (...a) => ['add', 'ask', 'w'].forEach(i => { $(i).hidden = !a.includes(i); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
