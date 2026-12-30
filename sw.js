@@ -1,5 +1,5 @@
 // keeps the game on the phone so it opens without a connection. The page is checked for a newer version each time
-const V = 'game-7c0f941ed5.bin', C = 'ifs-app', KEEP = ['./', 'manifest.json', 'icon-192.png', V];
+const V = 'game-3ba830a50a.bin', C = 'ifs-app', KEEP = ['./', 'manifest.json', 'icon-192.png', V];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(KEEP))); });
 self.addEventListener('activate', e => e.waitUntil((async () => { const c = await caches.open(C); for (const r of await c.keys()) if (/game-\w+\.bin$/.test(r.url) && !r.url.endsWith(V)) await c.delete(r); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => { const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
