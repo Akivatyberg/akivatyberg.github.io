@@ -1,5 +1,5 @@
 // keeps the game on the phone so it opens without a connection. The page is checked for a newer version each time
-const V = 'game-b3bbdd5fa0.bin', C = 'ifs-app', LG = 'lg1-6f39a15bfc.bin lg10-531bf2dfd5.bin lg2-e2e954c3d8.bin lg3-98b1405792.bin lg4-a692f19beb.bin lg5-5d7177defc.bin lg6-dc06a916dc.bin lg7-cda6455803.bin lg8-d4c65ef3ec.bin lg9-64fa83bd0a.bin'.split(' '), KEEP = ['./', 'manifest.json', 'icon-192.png', V];
+const V = 'game-ea4dbe52b3.bin', C = 'ifs-app', LG = 'lg1-6f39a15bfc.bin lg10-531bf2dfd5.bin lg2-e2e954c3d8.bin lg3-98b1405792.bin lg4-a692f19beb.bin lg5-5d7177defc.bin lg6-dc06a916dc.bin lg7-cda6455803.bin lg8-d4c65ef3ec.bin lg9-64fa83bd0a.bin'.split(' '), KEEP = ['./', 'manifest.json', 'icon-192.png', V];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(KEEP))); });
 self.addEventListener('activate', e => e.waitUntil((async () => { const c = await caches.open(C); for (const r of await c.keys()) if (/\.bin$/.test(r.url) && !r.url.endsWith(V) && !LG.includes(r.url.split('/').pop())) await c.delete(r); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => { const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
